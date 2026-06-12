@@ -86,7 +86,6 @@ document.addEventListener("mouseenter", () => {
   trail.style.opacity = "1";
 });
 
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
 /* ────────────────────────────────────────
    DATA STORE — single source of truth
    All displayed content comes from here
@@ -132,7 +131,6 @@ const DATA = {
 
   diseases: [
     {
-<<<<<<< HEAD
       name: 'Apple Scab',
       crop: 'Apple - Fungal',
       pathogen: 'Fungal',
@@ -286,8 +284,6 @@ const DATA = {
       ]
     },
     {
-=======
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
       name: 'Powdery Mildew',
       crop: 'Wheat · Fungal',
       confidence: 94,
@@ -364,7 +360,6 @@ const DATA = {
         'Maintain soil pH between 6.0–6.8 for optimal nutrient uptake',
         'Document this season\'s practices as future baseline data'
       ]
-<<<<<<< HEAD
     },
     {
       name: 'Common Rust',
@@ -587,8 +582,6 @@ const DATA = {
         'Improve drainage and avoid over-liming',
         'Use varieties adapted to calcareous or alkaline soils'
       ]
-=======
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
     }
   ],
 
@@ -611,15 +604,9 @@ const DATA = {
   ],
 
   donut: [
-<<<<<<< HEAD
     { label: 'Healthy',  value: 68, color: '#16a34a' },
     { label: 'At Risk',  value: 21, color: '#d97706' },
     { label: 'Infected', value: 11, color: '#dc2626' }
-=======
-    { label: 'Healthy',  value: 68, color: '#22c55e' },
-    { label: 'At Risk',  value: 21, color: '#f59e0b' },
-    { label: 'Infected', value: 11, color: '#ef4444' }
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   ],
 
   sustainScore: 84,
@@ -844,11 +831,7 @@ function el(tag, props = {}, ...children) {
     ctx.clearRect(0, 0, W, H);
 
     /* Very faint grid */
-<<<<<<< HEAD
     ctx.strokeStyle = 'rgba(22,163,74,0.04)';
-=======
-    ctx.strokeStyle = 'rgba(34,197,94,0.025)';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
     ctx.lineWidth = 1;
     for (let x = 0; x <= W; x += 100) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y <= H; y += 100) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -860,11 +843,7 @@ function el(tag, props = {}, ...children) {
         const dy = pts[i].y - pts[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 160) {
-<<<<<<< HEAD
           ctx.strokeStyle = `rgba(22,163,74,${0.10 * (1 - dist / 160)})`;
-=======
-          ctx.strokeStyle = `rgba(34,197,94,${0.07 * (1 - dist / 160)})`;
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
           ctx.lineWidth = 0.5;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
@@ -878,11 +857,7 @@ function el(tag, props = {}, ...children) {
     pts.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-<<<<<<< HEAD
       ctx.fillStyle = `rgba(22,163,74,${p.a})`;
-=======
-      ctx.fillStyle = `rgba(34,197,94,${p.a})`;
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
       ctx.fill();
       p.x += p.vx; p.y += p.vy;
       if (p.x < 0 || p.x > W) p.vx *= -1;
@@ -994,16 +969,12 @@ renderAbout();
   const previewImg = $('#previewImg');
   const scanFrame = $('#scanFrame');
   const reBtn     = $('#reanalyzeBtn');
-<<<<<<< HEAD
   const changeBtn   = $('#changeImgBtn');
   const previewActions = $('#previewActions');
-=======
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   const panel     = $('#resultsPanel');
   const empty     = $('#resultsEmpty');
   const content   = $('#resultsContent');
 
-<<<<<<< HEAD
   let currentFileHash = 0;
   let currentFileName = '';
   let currentImageSignals = null;
@@ -1189,8 +1160,6 @@ renderAbout();
     return evidence.slice(0, 3);
   }
 
-=======
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   /* Drag events */
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
   dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
@@ -1202,7 +1171,6 @@ renderAbout();
 
   fileInput.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
 
-<<<<<<< HEAD
   changeBtn.addEventListener('click', () => {
     fileInput.value = '';
     preview.style.display = 'none';
@@ -1228,15 +1196,6 @@ renderAbout();
       dropZone.style.display   = 'none';
       preview.style.display    = 'block';
       previewActions.style.display = 'none';
-=======
-  function handleFile(file) {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      previewImg.src = ev.target.result;
-      dropZone.style.display   = 'none';
-      preview.style.display    = 'block';
-      reBtn.style.display      = 'none';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
       scanFrame.classList.remove('done');
       runDetection();
     };
@@ -1246,11 +1205,7 @@ renderAbout();
   /* Expose runDetection globally for the "Analyze Again" button */
   window.runDetection = function() {
     scanFrame.classList.remove('done');
-<<<<<<< HEAD
     previewActions.style.display = 'none';
-=======
-    reBtn.style.display  = 'none';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
     empty.style.display  = 'none';
     content.style.display = 'block';
     panel.style.alignItems = 'flex-start';
@@ -1261,15 +1216,9 @@ renderAbout();
   function showProcessing() {
     const steps = [
       'Preprocessing image',
-<<<<<<< HEAD
       'Measuring leaf color and texture',
       'Matching crop and symptom signals',
       'Scoring bacterial, fungal, viral and abiotic markers',
-=======
-      'Segmenting plant region',
-      'Running neural inference',
-      'Scoring disease markers',
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
       'Generating recommendations'
     ];
 
@@ -1302,7 +1251,6 @@ renderAbout();
   }
 
   function showResult() {
-<<<<<<< HEAD
     const diagnosis = diagnoseImage();
     const d = diagnosis.primary;
     const alternatives = diagnosis.alternatives;
@@ -1312,17 +1260,10 @@ renderAbout();
     const barColor = d.risk === 'high' ? '#dc2626' : d.risk === 'medium' ? '#d97706' : '#16a34a';
     const riskLabel = d.risk === 'high' ? 'High Risk' : d.risk === 'medium' ? 'Medium Risk' : 'Low Risk';
     const evidence = d.evidence && d.evidence.length ? d.evidence : ['visual symptom similarity'];
-=======
-    const d = DATA.diseases[Math.floor(Math.random() * DATA.diseases.length)];
-    reBtn.style.display = 'inline-flex';
-
-    const barColor = d.risk === 'high' ? '#ef4444' : d.risk === 'medium' ? '#f59e0b' : '#22c55e';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
 
     content.innerHTML = `
       <div class="pred-result">
         <div class="risk-pill risk-${d.risk}">
-<<<<<<< HEAD
           ${riskLabel}
         </div>
         <div class="pred-disease">${d.name}</div>
@@ -1335,23 +1276,12 @@ renderAbout();
 
         <div class="conf-row">
           <span>Adjusted Confidence Score</span>
-=======
-          ${d.risk === 'high' ? '⚠ High Risk' : d.risk === 'medium' ? '◈ Medium Risk' : '✓ Low Risk'}
-        </div>
-        <div class="pred-disease">${d.name}</div>
-        <div class="pred-crop">${d.crop}</div>
-        <div class="pred-desc">${d.desc}</div>
-
-        <div class="conf-row">
-          <span>Confidence Score</span>
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
           <span id="confNum">0%</span>
         </div>
         <div class="conf-track">
           <div class="conf-fill" id="confFill" style="background:${barColor}"></div>
         </div>
 
-<<<<<<< HEAD
         <div class="rec-title">Differential Matches</div>
         <div class="diff-list">
           ${alternatives.map(item => `
@@ -1361,8 +1291,6 @@ renderAbout();
             </div>`).join('')}
         </div>
 
-=======
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
         <div class="rec-title">Recommended Actions</div>
         ${d.solutions.map(s => `
           <div class="rec-item"><span class="rec-dot"></span>${s}</div>`).join('')}
@@ -1437,21 +1365,13 @@ function renderDonut() {
   });
 
   /* Center label */
-<<<<<<< HEAD
   ctx.fillStyle = '#0f2318';
-=======
-  ctx.fillStyle = '#f0f5f2';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   ctx.font = '600 14px Sora, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('Health', cx, cy - 6);
   ctx.font = '11px DM Mono, monospace';
-<<<<<<< HEAD
   ctx.fillStyle = '#7aaa90';
-=======
-  ctx.fillStyle = '#3d6350';
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   ctx.fillText('Overview', cx, cy + 12);
 
   /* Legend */
@@ -1514,11 +1434,7 @@ renderSustain();
    CROP HEALTH GRID
 ════════════════════════════════════════ */
 function renderCrops() {
-<<<<<<< HEAD
   const colors = { healthy: '#16a34a', warning: '#d97706', critical: '#dc2626' };
-=======
-  const colors = { healthy: '#22c55e', warning: '#f59e0b', critical: '#ef4444' };
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
   $('#cropGrid').innerHTML = DATA.crops.map((c, i) =>
     `<div class="crop-card reveal-up" style="--delay:${i * 0.06}s">
       <div class="crop-emoji">${c.emoji}</div>
@@ -1801,10 +1717,5 @@ document.addEventListener('keydown', e => {
 });
 
 /* Developer console */
-<<<<<<< HEAD
 console.log('%c🌱 AgroVision AI', 'font-size:20px; font-weight:700; color:#16a34a;');
 console.log('%cDesigning Sustainable Futures in a Digital Age', 'font-size:12px; color:#3a6650;');
-=======
-console.log('%c🌱 AgroVision AI', 'font-size:20px; font-weight:700; color:#22c55e;');
-console.log('%cDesigning Sustainable Futures in a Digital Age', 'font-size:12px; color:#7a9e8a;');
->>>>>>> 80757e044e46453a9aa258573c2052d33714cbb5
