@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Diagnosis – Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green-dark:  #2d5a27;
+            --green-mid:   #4a8c40;
+            --green-light: #94d794;
+            --green-pale:  #d4edda;
+            --white:       #ffffff;
+            --text-dark:   #1a2e17;
+            --text-mid:    #4a5e45;
+            --shadow:      rgba(20, 19, 19, 0.15);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #111;
+        }
+
+        /* ── Layout ── */
+        .page {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── Video side ── */
+        .left {
+            width: 38%;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(0,0,0,0.25) 0%, rgba(45,90,39,0.18) 100%);
+        }
+
+        .brand-tag {
+            position: absolute;
+            top: 36px;
+            left: 40px;
+            z-index: 10;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
+
+        .brand-tag span {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* ── Form side ── */
+        .right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #f0f7ee 0%, #dff0dc 100%);
+            position: relative;
+        }
+
+        /* Decorative leaf circles */
+        .right::before,
+        .right::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(74,140,64,0.12), transparent 70%);
+        }
+        .right::before { width: 360px; height: 360px; top: -80px; right: -80px; }
+        .right::after  { width: 280px; height: 280px; bottom: -60px; left: -60px; }
+
+        /* ── Box ── */
+        .box {
+            position: relative;
+            z-index: 2;
+            width: 480px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 44px 40px 40px;
+            box-shadow: 0 12px 48px var(--shadow), 0 2px 8px rgba(45,90,39,0.08);
+            transition: transform 0.45s ease;
+        }
+
+        .box:hover { transform: translateY(-4px); }
+
+        /* ── Tab switcher ── */
+        .tabs {
+            display: flex;
+            background: var(--green-pale);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 36px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+        }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--green-dark);
+            box-shadow: 0 2px 8px rgba(45,90,39,0.15);
+        }
+
+        /* ── Form panels ── */
+        .form-panel { display: none; flex-direction: column; gap: 14px; }
+        .form-panel.active { display: flex; animation: fadeUp 0.35s ease; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .form-panel p.sub {
+            font-size: 0.82rem;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* ── Inputs ── */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            padding: 11px 14px;
+            border: 1.5px solid #c8e0c4;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            background: #f7fbf6;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--green-mid);
+            box-shadow: 0 0 0 3px rgba(74,140,64,0.12);
+            background: #fff;
+        }
+
+        /* ── Forgot ── */
+        .forgot {
+            text-align: right;
+            font-size: 0.78rem;
+            color: var(--green-mid);
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+            margin-top: -4px;
+        }
+        .forgot:hover { color: var(--green-dark); }
+
+        /* ── Submit button ── */
+        .submit-btn {
+            margin-top: 6px;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .submit-btn:active { transform: translateY(0); }
+
+        /* ── Divider ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b0c8ac;
+            font-size: 0.75rem;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #d0e8cc;
+        }
+
+        /* ── Google button ── */
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 11px;
+            border: 1.5px solid #c8e0c4;
+            border-radius: 10px;
+            background: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .google-btn:hover {
+            border-color: var(--green-mid);
+            box-shadow: 0 2px 8px rgba(74,140,64,0.12);
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            .left { display: none; }
+            .right { width: 100%; background: linear-gradient(160deg, #e8f5e4 0%, #d4edda 100%); }
+        }
+    </style>
+</head>
+<body>
+<section class="page">
+
+    <!-- Left: video -->
+    <div class="left">
+        <div class="brand-tag">
+            AgroVision AI
+            <span>AI Plant Diagnosis</span>
+        </div>
+        <video src="plant_vid.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <!-- Right: form box -->
+    <div class="right">
+        <div class="box">
+
+            <!-- Tab switcher -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Log In</button>
+                <button class="tab-btn"        onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- LOGIN panel -->
+            <div class="form-panel active" id="panel-login">
+                <h2>Welcome back 🌿</h2>
+                <p class="sub">Log in to diagnose your plants and track their health.</p>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+
+                <a class="forgot" href="#">Forgot password?</a>
+
+                <button class="submit-btn" onclick="goToHome()">Log In</button>
+
+                <div class="divider">or</div>
+
+                <button class="google-btn">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Continue with Google
+                </button>
+            </div>
+
+            <!-- SIGN UP panel -->
+            <div class="form-panel" id="panel-signup">
+                <h2>Join AgroVision AI 🌱</h2>
+                <p class="sub">Create your free account and start diagnosing your plants in seconds.</p>
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Jane Doe">
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Min. 8 characters">
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Repeat password">
+                </div>
+
+                <button class="submit-btn" onclick="completeSignup()">Create Account</button>
+
+                <div class="divider">or</div>
+
+                <button class="google-btn">
+                    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Sign up with Google
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'signup'));
+        });
+        document.getElementById('panel-login').classList.toggle('active',  tab === 'login');
+        document.getElementById('panel-signup').classList.toggle('active', tab === 'signup');
+    }
+
+    function completeSignup() {
+        switchTab('login');
+    }
+
+    function goToHome() {
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>
